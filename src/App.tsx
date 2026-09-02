@@ -15,13 +15,7 @@ const SandboxView = React.lazy(() => import('@/views/SandboxView').then(m => ({ 
 const ComparisonView = React.lazy(() => import('@/views/ComparisonView').then(m => ({ default: m.ComparisonView })))
 const CheatSheetView = React.lazy(() => import('@/views/CheatSheetView').then(m => ({ default: m.CheatSheetView })))
 
-/* 颗粒噪声：只挂在 fixed + pointer-events-none 的层上，绝不放在滚动容器里。 */
-const GRAIN_URL =
-  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
-
-/**
- * 极简骨架加载器：符合冷灰中性族与发丝线规范，无刺眼白闪
- */
+/* 极简骨架加载器：贴合手册纸面与发丝线，加载 chunk 时不闪刺眼白 */
 const SuspenseFallback: React.FC = () => (
   <div className="space-y-6 py-6 animate-pulse">
     <div className="h-8 w-48 rounded-control bg-raised border border-hairline" />
@@ -90,18 +84,13 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-dvh flex flex-col bg-canvas text-ink selection:bg-accent/25">
-      {/* 环境层 - 唯一强调色的一束柔光 + 底部收暗，无第二色相 */}
-      <div aria-hidden className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_18%_-8%,rgba(45,212,191,0.10),transparent_62%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,rgba(7,9,16,0.92)_100%)]" />
+      {/* 环境层 - 冰川纸上的等高线场，单一强调色，无第二色相、无光斑 */}
+      <div aria-hidden className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-[-20%] topo-field opacity-70" />
       </div>
 
-      {/* 颗粒 - fixed 独立层，z-60 */}
-      <div
-        aria-hidden
-        className="fixed inset-0 z-60 pointer-events-none opacity-[0.022] mix-blend-soft-light"
-        style={{ backgroundImage: GRAIN_URL }}
-      />
+      {/* 颗粒 - fixed 独立层 */}
+      <div aria-hidden className="grain" />
 
       <Header
         activeTab={activeTab}

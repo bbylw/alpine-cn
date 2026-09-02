@@ -44,10 +44,35 @@ function generateStandaloneHtml(alpineBodyHtml: string): string {
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <style>
     [x-cloak] { display: none !important; }
-    body { background-color: #070910; color: #e9edf5; font-family: ui-sans-serif, system-ui, sans-serif; }
+    :root {
+      --bg: #edf0ee;
+      --text: #101713;
+      --panel: #f6f8f7;
+      --border: #d4dbd6;
+      --accent: #0f6d4e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f0d;
+        --text: #e7efe9;
+        --panel: #131a16;
+        --border: #232e28;
+        --accent: #4ec195;
+      }
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
   </style>
 </head>
-<body class="min-h-screen p-6 sm:p-10 flex items-center justify-center">
+<body>
 ${alpineBodyHtml}
 </body>
 </html>`
@@ -163,12 +188,12 @@ export const SandboxView: React.FC<SandboxViewProps> = ({ initialCode }) => {
         isFullScreen && 'fixed inset-0 z-50 bg-canvas p-4 sm:p-6 overflow-auto'
       )}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
         <div className="space-y-2.5">
-          <h1 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.035em] leading-tight text-ink">
+          <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink">
             即时实验室
           </h1>
-          <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[52ch]">
+          <p className="text-[14px] leading-relaxed text-ink-muted max-w-[52ch]">
             左边改 HTML 与 Alpine 指令，右边立刻重渲染。每次按键都会重建隔离子树。
           </p>
         </div>
@@ -211,7 +236,7 @@ export const SandboxView: React.FC<SandboxViewProps> = ({ initialCode }) => {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-hairline bg-raised p-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-hairline bg-panel p-2.5 shadow-lift">
         <div className="flex flex-wrap items-center gap-1">
           {presets.map((p) => (
             <button
@@ -221,14 +246,14 @@ export const SandboxView: React.FC<SandboxViewProps> = ({ initialCode }) => {
                 'h-8 px-3 rounded-full text-[12px] font-medium border transition cursor-pointer',
                 activePresetId === p.id
                   ? 'bg-accent text-accent-ink border-accent font-semibold'
-                  : 'bg-panel text-ink-subtle border-hairline hover:text-ink hover:border-hairline-strong'
+                  : 'bg-sunken text-ink-subtle border-hairline hover:text-ink hover:border-hairline-strong'
               )}
             >
               {p.name}
             </button>
           ))}
           {activePresetId === 'custom' && (
-            <span className="h-8 px-3 inline-flex items-center rounded-full border border-hairline bg-panel text-[12px] font-mono text-ink-subtle">
+            <span className="h-8 px-3 inline-flex items-center rounded-full border border-hairline bg-sunken text-[12px] font-mono text-ink-subtle">
               外部推送
             </span>
           )}
@@ -259,7 +284,7 @@ export const SandboxView: React.FC<SandboxViewProps> = ({ initialCode }) => {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4 sm:gap-5 items-start">
-        <section className="rounded-section border border-hairline bg-panel overflow-hidden flex flex-col h-140">
+        <section className="rounded-section border border-hairline bg-panel overflow-hidden flex flex-col h-140 shadow-lift">
           <div className="flex items-center justify-between px-4 h-11 border-b border-hairline bg-raised">
             <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-subtle">
               <Code2 className="w-3.5 h-3.5 text-accent" /> 编辑器

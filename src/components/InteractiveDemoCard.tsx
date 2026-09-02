@@ -96,7 +96,10 @@ export const InteractiveDemoCard: React.FC<InteractiveDemoCardProps> = ({
             animate={{ opacity: 1 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="rounded-panel border border-hairline bg-sunken p-3 sm:p-4 overflow-hidden">
+            <div className="rounded-panel border border-hairline bg-sunken p-3 sm:p-4 overflow-hidden relative">
+              <span className="absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-faint select-none">
+                live
+              </span>
               <AlpineMount html={code} className="w-full" />
             </div>
           </motion.div>
@@ -113,18 +116,18 @@ export const InteractiveDemoCard: React.FC<InteractiveDemoCardProps> = ({
         )}
 
         {tab === 'explain' && explanation && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid gap-2.5">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid gap-3">
             {explanation.map((item, i) => (
-              <div key={i} className="rounded-panel border border-hairline bg-sunken p-4">
-                <div className="text-[12.5px] font-semibold text-accent">{item.title}</div>
-                <p className="text-[13px] leading-relaxed text-ink-muted mt-1">{item.content}</p>
+              <div key={i} className="margin-note">
+                <div className="text-[13px] font-semibold text-ink">{item.title}</div>
+                <p className="text-[13px] leading-relaxed text-ink-muted mt-0.5">{item.content}</p>
               </div>
             ))}
           </motion.div>
         )}
 
         {tips && tips.length > 0 && (
-          <div className="mt-3 rounded-panel border border-hairline border-l-2 border-l-accent bg-raised p-3.5 flex gap-2.5">
+          <div className="mt-4 rounded-panel border border-hairline bg-panel p-3.5 flex gap-2.5 contour-stripes">
             <Lightbulb className="w-4 h-4 text-accent shrink-0 mt-0.5" />
             <div className="space-y-1">
               {tips.map((tip, i) => (

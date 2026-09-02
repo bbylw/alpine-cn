@@ -276,28 +276,28 @@ export const MagicsView: React.FC<MagicsViewProps> = ({ onOpenInSandbox, initial
 
   return (
     <div className="space-y-10 max-w-250 mx-auto pb-8">
-      <div className="space-y-3">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-tight text-ink">
+      <div className="space-y-3 pt-2">
+        <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
           6 组魔法属性
         </h1>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[58ch]">
-          以 <code className="px-1 py-0.5 rounded-[5px] bg-raised border border-hairline text-accent font-mono text-[12px]">$</code>{' '}
+        <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
+          以 <code className="px-1.5 py-0.5 rounded-[5px] bg-sunken border border-hairline text-accent font-mono text-[12px]">$</code>{' '}
           开头的内置能力，负责通信、DOM 探查与全局状态。点开任意一条即可运行。
         </p>
       </div>
 
-      {/* 三个顶级 API：发丝线分隔的定义表，不做三等分卡片 */}
-      <section>
-        <h2 className="text-[13px] font-semibold tracking-tight text-ink flex items-center gap-2">
+      {/* 三个顶级 API：精密定义表，带轻量经纬微网格 */}
+      <section className="rounded-section border border-hairline bg-panel p-5 sm:p-6 shadow-lift grid-faint">
+        <h2 className="font-display text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
           <Globe className="w-4 h-4 text-accent" /> 三个顶级全局 API
         </h2>
-        <dl className="mt-3">
+        <dl className="mt-4 divide-y divide-hairline">
           {GLOBAL_APIS.map((api) => (
             <div
               key={api.code}
-              className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-3 border-t border-hairline"
+              className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-3.5 first:pt-0 last:pb-0"
             >
-              <dt className="font-mono text-[12.5px] text-accent font-semibold sm:min-w-57.5">
+              <dt className="font-mono text-[12.5px] text-accent font-semibold sm:min-w-56">
                 {api.code}
               </dt>
               <dd className="text-[12.5px] leading-relaxed text-ink-subtle">{api.desc}</dd>
@@ -315,29 +315,29 @@ export const MagicsView: React.FC<MagicsViewProps> = ({ onOpenInSandbox, initial
               <button
                 onClick={() => setOpenId(open ? null : item.id)}
                 aria-expanded={open}
-                className="w-full flex items-start gap-4 py-4 text-left cursor-pointer group"
+                className="w-full flex items-start gap-4 py-4.5 text-left cursor-pointer group"
               >
                 <code
                   className={cn(
-                    'shrink-0 mt-0.5 px-2 py-0.5 rounded-full border font-mono text-[11.5px] font-semibold transition-colors',
+                    'shrink-0 mt-0.5 px-2.5 py-0.5 rounded-full border font-mono text-[12px] font-semibold transition-colors',
                     open
-                      ? 'border-accent/30 bg-accent/10 text-accent'
+                      ? 'border-accent/40 bg-accent/10 text-accent'
                       : 'border-hairline bg-raised text-ink-subtle group-hover:text-ink'
                   )}
                 >
                   {item.syntax}
                 </code>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14.5px] font-semibold tracking-tight text-ink">
+                  <span className="block font-display text-[15.5px] font-semibold tracking-tight text-ink">
                     {item.title}
                   </span>
-                  <span className="block text-[12.5px] leading-relaxed text-ink-subtle mt-1 max-w-[64ch]">
+                  <span className="block text-[13px] leading-relaxed text-ink-subtle mt-1 max-w-[64ch]">
                     {item.description}
                   </span>
                 </span>
                 <ChevronDown
                   className={cn(
-                    'w-4 h-4 shrink-0 mt-1 text-ink-faint transition-transform duration-200',
+                    'w-4 h-4 shrink-0 mt-1.5 text-ink-faint transition-transform duration-200',
                     open && 'rotate-180 text-accent'
                   )}
                 />
@@ -353,7 +353,10 @@ export const MagicsView: React.FC<MagicsViewProps> = ({ onOpenInSandbox, initial
                     className="overflow-hidden"
                   >
                     <div className="pb-5 space-y-3">
-                      <div className="rounded-panel border border-hairline bg-sunken p-4">
+                      <div className="rounded-panel border border-hairline bg-sunken p-4 relative">
+                        <span className="absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-faint select-none">
+                          live
+                        </span>
                         <AlpineMount html={item.code.trim()} className="w-full" />
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -366,10 +369,10 @@ export const MagicsView: React.FC<MagicsViewProps> = ({ onOpenInSandbox, initial
                         </button>
                       </div>
                       {item.explanation?.map((e) => (
-                        <p key={e.title} className="text-[12.5px] leading-relaxed text-ink-subtle">
-                          <span className="font-semibold text-ink">{e.title}：</span>
-                          {e.content}
-                        </p>
+                        <div key={e.title} className="margin-note my-1">
+                          <span className="font-semibold text-ink text-[13px]">{e.title}</span>
+                          <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-0.5">{e.content}</p>
+                        </div>
                       ))}
                       <CodeBlock code={item.code.trim()} title={`${item.syntax}.html`} />
                     </div>

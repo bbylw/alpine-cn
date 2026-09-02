@@ -65,56 +65,58 @@ npm run cypress`
 export const CheatSheetView: React.FC = () => {
   return (
     <div className="space-y-16 max-w-270 mx-auto pb-8">
-      <div className="space-y-3">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-tight text-ink">
+      <div className="space-y-3 pt-2">
+        <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
           速查手册
         </h1>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[58ch]">
+        <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
           官方 monorepo 的包矩阵、事件修饰符全集，以及四条最容易踩的坑。
         </p>
       </div>
 
-      {/* 包矩阵：两列定义网格，靠发丝线分块，不用卡片堆 */}
+      {/* 包矩阵：两列定义网格，靠发丝线分块，带经纬微纹理 */}
       <Reveal>
-        <section className="space-y-4">
-          <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+        <section className="space-y-4 rounded-section border border-hairline bg-panel p-5 sm:p-7 shadow-lift grid-faint">
+          <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
             <GitFork className="w-4 h-4 text-accent" /> monorepo 包矩阵
           </h2>
-          <p className="text-[13px] leading-relaxed text-ink-muted max-w-[62ch]">
+          <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[62ch]">
             Alpine 用 npm workspaces 管理单体仓库，打包由 ESBuild 统一调度，每个包都会产出 CDN
             自加载版本与 ESM / CJS 模块版本。
           </p>
-          <dl className="grid sm:grid-cols-2 gap-x-10">
+          <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-2">
             {MONOREPO_PACKAGES.map((pkg) => (
-              <div key={pkg.name} className="py-3.5 border-t border-hairline">
+              <div key={pkg.name} className="py-3 border-t border-hairline">
                 <dt className="font-mono text-[12.5px] font-semibold text-accent">
                   packages/{pkg.name}
                 </dt>
-                <dd className="text-[12.5px] leading-relaxed text-ink-subtle mt-1">{pkg.desc}</dd>
+                <dd className="text-[12.5px] leading-relaxed text-ink-subtle mt-0.5">{pkg.desc}</dd>
               </div>
             ))}
           </dl>
-          <CodeBlock code={MONOREPO_COMMANDS} language="bash" title="常用开发命令" />
+          <div className="pt-2">
+            <CodeBlock code={MONOREPO_COMMANDS} language="bash" title="常用开发命令" />
+          </div>
         </section>
       </Reveal>
 
       {/* 事件修饰符：横向吸附轨道，10 项不用长表格 */}
       <Reveal>
         <section className="space-y-4">
-          <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+          <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
             <Terminal className="w-4 h-4 text-accent" /> 10 个事件修饰符
           </h2>
           <ul className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
             {EVENT_MODIFIERS.map((item) => (
               <li
                 key={item.mod}
-                className="snap-start shrink-0 w-65 rounded-panel border border-hairline bg-panel p-4 flex flex-col"
+                className="snap-start shrink-0 w-65 rounded-panel border border-hairline bg-panel p-4 flex flex-col shadow-lift"
               >
                 <code className="font-mono text-[12.5px] font-semibold text-accent break-all">
                   {item.mod}
                 </code>
                 <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-2 flex-1">{item.desc}</p>
-                <code className="mt-3 font-mono text-[11px] text-ink-faint break-all">
+                <code className="mt-3 font-mono text-[11px] text-ink-faint break-all bg-sunken px-2 py-1 rounded border border-hairline">
                   @click{item.mod.split('.')[1] ? item.mod : ''}="..."
                 </code>
               </li>
@@ -123,21 +125,21 @@ export const CheatSheetView: React.FC = () => {
         </section>
       </Reveal>
 
-      {/* 避坑指南：编号堆叠，间距代替分隔线 */}
+      {/* 避坑指南：带山地提示轮廓 */}
       <Reveal>
         <section className="space-y-5">
-          <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+          <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
             <TriangleAlert className="w-4 h-4 text-accent" /> 四条避坑指南
           </h2>
-          <ol className="space-y-8">
+          <ol className="space-y-4">
             {GOTCHAS.map((g, i) => (
-              <li key={g.title} className="flex gap-4">
-                <span className="shrink-0 w-7 h-7 grid place-items-center rounded-full border border-accent/25 bg-accent/10 font-mono text-[12px] font-semibold text-accent tabular-nums">
+              <li key={g.title} className="rounded-section border border-hairline bg-panel p-5 sm:p-6 shadow-lift flex flex-col sm:flex-row items-start gap-4">
+                <span className="shrink-0 w-7 h-7 grid place-items-center rounded-full border border-accent/30 bg-accent/10 font-mono text-[12px] font-semibold text-accent tabular-nums">
                   {i + 1}
                 </span>
-                <div className="min-w-0 space-y-2">
-                  <h3 className="text-[13.5px] font-semibold text-ink">{g.title}</h3>
-                  <p className="text-[12.5px] leading-relaxed text-ink-subtle max-w-[64ch]">
+                <div className="min-w-0 space-y-2 flex-1">
+                  <h3 className="font-display text-[15px] font-semibold text-ink">{g.title}</h3>
+                  <p className="text-[13px] leading-relaxed text-ink-subtle max-w-[64ch]">
                     {g.body}
                   </p>
                   {g.code && <CodeBlock code={g.code} language={g.lang ?? 'css'} />}
@@ -149,10 +151,10 @@ export const CheatSheetView: React.FC = () => {
       </Reveal>
 
       <Reveal>
-        <div className="rounded-section border border-hairline bg-raised p-5 flex gap-3">
+        <div className="rounded-section border border-hairline bg-panel p-5 flex gap-3 contour-stripes shadow-lift">
           <ShieldCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" />
           <p className="text-[12.5px] leading-relaxed text-ink-subtle">
-            x-text 走 innerText，天然转义；x-html 走 innerHTML，只用于已经消毒过的内容。
+            <strong className="text-ink font-semibold">安全准则：</strong>x-text 走 innerText，天然转义；x-html 走 innerHTML，只用于已经消毒过的内容。
           </p>
         </div>
       </Reveal>

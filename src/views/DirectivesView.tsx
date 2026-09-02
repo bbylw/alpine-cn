@@ -652,13 +652,13 @@ export const DirectivesView: React.FC<DirectivesViewProps> = ({ onOpenInSandbox,
   const reduce = useReducedMotion()
 
   return (
-    <div className="space-y-8 pb-8">
-      <div className="space-y-3">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-tight text-ink text-balance">
+    <div className="space-y-8 pb-10">
+      <div className="space-y-3 pt-2">
+        <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
           15 条核心指令
         </h1>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[58ch]">
-          从左边挑一条，右边是它的隔离运行环境。每段演示都能实时操作，也可以推送到实验室继续改。
+        <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
+          从左边的路线上选一条，右侧就是它的隔离运行环境。每段演示都能实时操作，也可以推送到实验室继续改。
         </p>
       </div>
 
@@ -698,43 +698,75 @@ export const DirectivesView: React.FC<DirectivesViewProps> = ({ onOpenInSandbox,
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-section border border-hairline bg-raised p-12 text-center">
-          <p className="text-[14px] text-ink">没有匹配的指令</p>
+        <div className="rounded-section border border-hairline bg-panel p-12 text-center grid-faint">
+          <p className="font-display text-[16px] text-ink">路线上没有匹配的指令</p>
           <p className="text-[12.5px] text-ink-subtle mt-1.5">
             试试 x-data、x-model，或切回「全部指令」。
           </p>
         </div>
       ) : (
-        <div className="grid lg:grid-cols-[272px_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
-          {/* 目录：桌面为粘性竖栏，移动收成横向吸附条 */}
-          <nav aria-label="指令目录" className="lg:sticky lg:top-29">
-            <ul className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-y-auto lg:max-h-[calc(100dvh-13rem)] scrollbar-none pb-1 snap-x lg:snap-none -mx-4 px-4 sm:mx-0 sm:px-0">
-              {filtered.map((d) => {
+        <div className="grid lg:grid-cols-[272px_minmax(0,1fr)] gap-6 lg:gap-10 items-start">
+          {/* 路线目录：桌面为粘性竖栏（测线 + 站点），移动收成横向吸附条 */}
+          <nav aria-label="指令路线" className="lg:sticky lg:top-29">
+            <ul
+              className={cn(
+                'flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto lg:max-h-[calc(100dvh-13rem)] scrollbar-none pb-1 snap-x lg:snap-none',
+                '-mx-4 px-4 sm:mx-0 sm:px-0'
+              )}
+            >
+              {filtered.map((d, i) => {
                 const on = active?.id === d.id
+                const last = i === filtered.length - 1
                 return (
-                  <li key={d.id} className="snap-start shrink-0">
+                  <li key={d.id} className="snap-start shrink-0 relative">
+                    {/* 连接测线（末项不画） */}
+                    {!last && (
+                      <span
+                        aria-hidden
+                        className="hidden lg:block absolute left-3.25 top-7 -bottom-1 w-px tick-line"
+                      />
+                    )}
                     <button
                       onClick={() => setActiveId(d.id)}
                       aria-current={on ? 'true' : undefined}
                       className={cn(
-                        'flex items-center gap-2.5 px-3 py-2 rounded-control border text-left transition cursor-pointer whitespace-nowrap lg:w-full',
-                        on
-                          ? 'bg-accent/10 border-accent/30'
-                          : 'bg-raised border-transparent hover:border-hairline'
+                        'relative flex items-center gap-3 px-1.5 py-2 text-left transition cursor-pointer whitespace-nowrap lg:w-full group',
+                        on ? '' : 'opacity-80 hover:opacity-100'
                       )}
                     >
-                      <code
-                        className={cn('font-mono text-[12px]', on ? 'text-accent' : 'text-ink-faint')}
-                      >
-                        {d.syntax}
-                      </code>
+                      {/* 站点标记 */}
                       <span
                         className={cn(
-                          'text-[12.5px] hidden lg:block truncate',
-                          on ? 'text-ink' : 'text-ink-subtle'
+                          'grid place-items-center w-4.5 h-4.5 shrink-0 rounded-full border transition-colors',
+                          on
+                            ? 'bg-accent border-accent'
+                            : 'bg-canvas border-hairline-strong group-hover:border-accent/60'
                         )}
                       >
-                        {d.title}
+                        <span
+                          className={cn(
+                            'w-1.5 h-1.5 rounded-full transition-colors',
+                            on ? 'bg-accent-ink' : 'bg-ink-faint'
+                          )}
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        <code
+                          className={cn(
+                            'block font-mono text-[12.5px] leading-tight',
+                            on ? 'text-accent font-semibold' : 'text-ink'
+                          )}
+                        >
+                          {d.syntax}
+                        </code>
+                        <span
+                          className={cn(
+                            'text-[11.5px] hidden lg:block truncate leading-tight mt-0.5',
+                            on ? 'text-ink-muted' : 'text-ink-subtle'
+                          )}
+                        >
+                          {d.title}
+                        </span>
                       </span>
                     </button>
                   </li>

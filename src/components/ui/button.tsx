@@ -17,7 +17,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       light: 'bg-ink text-canvas hover:bg-ink/90 font-semibold',
       outline:
         'border border-hairline-strong bg-raised text-ink-muted hover:text-ink hover:border-ink-faint',
-      ghost: 'text-ink-muted hover:text-ink hover:bg-white/[0.05]',
+      ghost: 'text-ink-muted hover:text-ink hover:bg-ink/[0.06]',
       link: 'text-accent underline-offset-4 hover:underline p-0 h-auto rounded-none',
     }
 

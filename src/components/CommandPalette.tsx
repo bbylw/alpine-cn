@@ -131,11 +131,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 sm:pt-20 bg-canvas/80 backdrop-blur-md animate-in fade-in-0 duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 sm:pt-20 bg-canvas/85 backdrop-blur-xl animate-in fade-in-0 duration-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-panel bg-panel border border-hairline-strong shadow-2xl overflow-hidden flex flex-col max-h-[80dvh]"
+        className="w-full max-w-xl rounded-panel bg-panel border border-hairline-strong shadow-lift overflow-hidden flex flex-col max-h-[80dvh]"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
@@ -148,6 +148,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索指令、插件、魔法属性或页面 (↑↓ 移动，Enter 直达)..."
+            aria-label="搜索指令、插件或页面"
             className="flex-1 bg-transparent text-[13.5px] text-ink placeholder:text-ink-faint focus:outline-none"
           />
           <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-hairline bg-sunken text-[10px] font-mono text-ink-faint">
@@ -158,7 +159,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         {/* 结果列表 */}
         <ul ref={listRef} className="flex-1 overflow-y-auto p-2 space-y-1 divide-y-0 text-left">
           {filtered.length === 0 ? (
-            <li className="p-8 text-center text-xs text-ink-subtle">
+            <li className="p-8 text-center text-xs text-ink-subtle grid-faint rounded-control">
               没有找到与 “{query}” 匹配的内容
             </li>
           ) : (
@@ -189,7 +190,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
                           <span className={cn('text-[13px] font-semibold tracking-tight', isSelected ? 'text-accent' : 'text-ink')}>
                             {item.title}
                           </span>
-                          <span className="px-1.5 py-0.2 rounded bg-sunken border border-hairline text-[10px] font-mono text-ink-faint">
+                          <span className="px-1.5 py-0.5 rounded bg-sunken border border-hairline text-[10px] font-mono text-ink-faint">
                             {item.category}
                           </span>
                         </div>

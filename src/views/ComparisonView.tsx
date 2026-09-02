@@ -30,49 +30,52 @@ const SECONDARY_STATS = [
 export const ComparisonView: React.FC = () => {
   return (
     <div className="space-y-14 max-w-270 mx-auto pb-8">
-      <div className="space-y-3">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-tight text-ink">
+      <div className="space-y-3 pt-2">
+        <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
           架构取舍指南
         </h1>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[58ch]">
+        <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
           不是每个页面都需要上百 KB 的产物。看清三者的边界，再决定把哪一层交给谁。
         </p>
       </div>
 
-      {/* 主次分明的指标行：一个主角数字 + 两个次要数字，不是三等分卡片 */}
-      <section className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center border-y border-hairline py-8">
-        <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">
-            Alpine 生产体积
-          </p>
-          <p className="mt-2 text-[56px] sm:text-[68px] font-semibold tracking-[-0.045em] leading-none text-accent font-mono tabular-nums">
-            15 KB
-          </p>
-          <p className="mt-3 text-[13px] text-ink-subtle max-w-[36ch]">
-            约为 React 19 的三分之一，且不含任何编译产物。
-          </p>
-        </div>
-        <dl className="divide-y divide-hairline">
-          {SECONDARY_STATS.map((s) => (
-            <div key={s.label} className="py-4 first:pt-0 last:pb-0">
-              <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">
-                {s.label}
-              </dt>
-              <dd className="mt-1.5 text-[26px] font-semibold tracking-[-0.03em] text-ink font-mono tabular-nums">
-                {s.value}
-              </dd>
-              <p className="text-[12.5px] text-ink-subtle mt-1">{s.note}</p>
+      {/* 测绘指标行：主读数 + 次读数，带海拔刻度基线 */}
+      <section className="border-t-2 border-ink/80 pt-6">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
+          <div className="relative">
+            <span className="absolute -top-6.5 left-0 h-2 w-px bg-ink/40" aria-hidden />
+            <span className="text-[12px] font-mono text-ink-faint uppercase tracking-wider block">
+              Alpine 极限内核体积
+            </span>
+            <div className="mt-2 font-display text-[52px] sm:text-[64px] font-semibold tracking-[-0.03em] leading-none text-ink tabular-nums">
+              15 <span className="text-[18px] sm:text-[22px] font-mono font-normal text-accent">KB gzip</span>
             </div>
-          ))}
-        </dl>
+            <p className="mt-3 text-[13px] text-ink-subtle max-w-[38ch] leading-relaxed">
+              约为 React 19 核心的三分之一，且不含任何打包编译产物。
+            </p>
+          </div>
+          <dl className="divide-y divide-hairline">
+            {SECONDARY_STATS.map((s) => (
+              <div key={s.label} className="py-3.5 first:pt-0 last:pb-0">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+                  {s.label}
+                </dt>
+                <dd className="mt-1 font-display text-[26px] font-semibold tracking-[-0.02em] text-ink tabular-nums">
+                  {s.value}
+                </dd>
+                <p className="text-[12.5px] text-ink-subtle mt-0.5">{s.note}</p>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* 横向评测：6 行，仅在行间留发丝线 */}
       <section className="space-y-4">
-        <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+        <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
           <Cpu className="w-4 h-4 text-accent" /> 核心指标横向评测
         </h2>
-        <div className="rounded-section border border-hairline bg-panel overflow-hidden">
+        <div className="rounded-section border border-hairline bg-panel overflow-hidden shadow-lift">
           <div className="overflow-x-auto">
             <table className="w-full text-left min-w-180">
               <thead>
@@ -92,7 +95,7 @@ export const ComparisonView: React.FC = () => {
                       <td className="p-3.5 text-[13px] font-medium text-ink whitespace-nowrap">
                         {row.feature}
                       </td>
-                      <td className="p-3.5 font-mono text-[12px] text-accent">{row.alpine}</td>
+                      <td className="p-3.5 font-mono text-[12px] text-accent font-semibold">{row.alpine}</td>
                       <td className="p-3.5 font-mono text-[12px] text-ink-muted">{row.react}</td>
                       <td className="p-3.5 font-mono text-[12px] text-ink-subtle">{row.vue}</td>
                       <td className="p-3.5">
@@ -109,32 +112,41 @@ export const ComparisonView: React.FC = () => {
 
       {/* 选型建议：左右权重不同，不做对称双栏 */}
       <section className="space-y-4">
-        <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+        <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
           <Layers3 className="w-4 h-4 text-accent" /> 什么时候该选谁
         </h2>
         <div className="grid md:grid-cols-[1.25fr_0.75fr] gap-4">
-          <div className="rounded-section border-l-2 border-l-accent border-y border-r border-y-hairline border-r-hairline bg-raised p-5 sm:p-6">
-            <h3 className="text-[13.5px] font-semibold text-accent">强烈推荐 Alpine</h3>
-            <dl className="mt-3 space-y-2.5">
+          <div className="rounded-section border border-hairline bg-panel p-5 sm:p-6 shadow-lift relative">
+            <h3 className="font-display text-[14.5px] font-semibold text-accent">强烈推荐 Alpine</h3>
+            <div className="mt-3 space-y-3">
               {[
                 { k: 'SSR / SSG 站点', v: '在 Next、Astro、Laravel 里增强局部交互，省掉水合成本。' },
                 { k: '营销页与文档', v: '下拉、轮播、弹窗、表单校验，对体积极度敏感。' },
                 { k: '孤岛嵌入', v: '给老系统注入响应式，不需要重构成单页应用。' },
               ].map((i) => (
-                <div key={i.k}>
-                  <dt className="text-[12.5px] font-medium text-ink">{i.k}</dt>
-                  <dd className="text-[12.5px] leading-relaxed text-ink-subtle">{i.v}</dd>
+                <div key={i.k} className="margin-note">
+                  <div className="text-[13px] font-medium text-ink">{i.k}</div>
+                  <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-0.5">{i.v}</p>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
 
-          <div className="rounded-section border border-hairline bg-panel p-5 sm:p-6">
-            <h3 className="text-[13.5px] font-semibold text-ink">适合 React 19</h3>
-            <ul className="mt-3 space-y-2 text-[12.5px] leading-relaxed text-ink-subtle">
-              <li>大型后台与 SaaS：跨页面状态、复杂权限、数据可视化。</li>
-              <li>企业组件库：强类型原子组件跨业务线复用。</li>
-              <li>跨端诉求：一套代码延伸到 React Native。</li>
+          <div className="rounded-section border border-hairline bg-panel p-5 sm:p-6 shadow-lift">
+            <h3 className="font-display text-[14.5px] font-semibold text-ink">适合 React 19</h3>
+            <ul className="mt-3 space-y-2.5 text-[12.5px] leading-relaxed text-ink-subtle">
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent/60 mt-1.5 shrink-0" />
+                <span>大型后台与 SaaS：跨页面状态、复杂权限、数据可视化。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent/60 mt-1.5 shrink-0" />
+                <span>企业组件库：强类型原子组件跨业务线复用。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent/60 mt-1.5 shrink-0" />
+                <span>跨端诉求：一套代码延伸到 React Native。</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -142,10 +154,10 @@ export const ComparisonView: React.FC = () => {
 
       <Reveal>
         <section className="space-y-4">
-          <h2 className="text-[15px] font-semibold tracking-tight text-ink flex items-center gap-2">
+          <h2 className="font-display text-[16px] font-semibold tracking-tight text-ink flex items-center gap-2">
             <Zap className="w-4 h-4 text-accent" /> 孤岛架构：两者协同
           </h2>
-          <p className="text-[13px] leading-relaxed text-ink-muted max-w-[62ch]">
+          <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[62ch]">
             React 做外壳，Alpine 做微交互孤岛，用浏览器原生的 CustomEvent 双向通信。
           </p>
           <CodeBlock code={ISLANDS_BRIDGE} language="typescript" title="孤岛通信示例" />

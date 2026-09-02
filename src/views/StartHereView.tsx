@@ -3,13 +3,14 @@ import { AlpineMount } from '@/components/AlpineMount'
 import { CodeBlock } from '@/components/CodeBlock'
 import { Reveal } from '@/components/Reveal'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Terminal } from 'lucide-react'
 
 interface Props {
   onNavigateToSandbox: (code: string) => void
   onNavigateToDirectives: () => void
 }
 
+/* ── 活示例（内容原样保留，仅换外壳；令牌自动跟随明暗） ── */
 const heroDemo = `<div x-data="{ message: 'Hello Alpine.js', count: 0, tags: ['响应式','零构建','15KB'] }" class="rounded-panel border border-hairline bg-sunken overflow-hidden">
   <div class="flex items-center justify-between px-4 h-9 border-b border-hairline bg-raised">
     <span class="font-mono text-[11px] text-ink-subtle">live console</span>
@@ -53,7 +54,7 @@ const dropdownCode = `<div x-data="{ open: false }" class="relative inline-block
     <span>智能下拉</span>
     <svg class="w-4 h-4 transition-transform duration-200 text-ink-faint" :class="open ? 'rotate-180 text-accent' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
   </button>
-  <div x-show="open" @click.outside="open = false" x-transition class="sm:absolute left-0 mt-2 w-full sm:w-65 rounded-panel bg-panel border border-hairline-strong shadow-2xl p-1.5 z-50" style="display:none;">
+  <div x-show="open" @click.outside="open = false" x-transition class="sm:absolute left-0 mt-2 w-full sm:w-65 rounded-panel bg-panel border border-hairline-strong shadow-lift p-1.5 z-50" style="display:none;">
     <div class="px-3 py-2 text-[10px] font-mono uppercase tracking-[0.14em] text-ink-faint border-b border-hairline">导航</div>
     <button type="button" @click="open=false" class="w-full text-left px-3 py-2 rounded-control text-[13px] text-ink-muted hover:bg-raised hover:text-ink">核心指令</button>
     <button type="button" @click="open=false" class="w-full text-left px-3 py-2 rounded-control text-[13px] text-ink-muted hover:bg-raised hover:text-ink">插件矩阵</button>
@@ -78,17 +79,17 @@ const searchCode = `<div x-data="{ search: '', items: ['React 19','Alpine.js 3.1
   </div>
 </div>`
 
-const METRICS = [
-  { value: '15 KB', label: 'Gzip 极限' },
-  { value: '0 配置', label: 'CDN 即用' },
-  { value: '~35 ms', label: 'TTI 激活' },
-  { value: '8 个', label: '官方插件' },
+const READINGS = [
+  { value: '15 KB', unit: 'gzip', label: '极限内核' },
+  { value: '8', unit: '插件', label: '官方生态' },
+  { value: '0', unit: '步骤', label: '构建配置' },
+  { value: '3.17', unit: 'stable', label: '当前版本' },
 ]
 
-const WHY_ROWS = [
-  { name: 'jQuery 手写操作', note: '节点易与状态脱节' },
-  { name: 'React / Vue 全家桶', note: '构建链重，产物偏大' },
-  { name: 'Alpine 极简内核', note: '零构建，15 KB', emphasis: true },
+const INSTALL_NOTES = [
+  { t: 'CDN', d: '一行 defer 脚本引入，无需打包器，页面即刻具备响应式。' },
+  { t: 'x-data', d: '在标签上就地声明状态，作用域沿 DOM 就近继承。' },
+  { t: 'x-text', d: '绑定表达式结果到文本，自动转义，天然免疫 XSS。' },
 ]
 
 const COUNTER_LESSONS = [
@@ -99,137 +100,123 @@ const COUNTER_LESSONS = [
 
 export const StartHereView: React.FC<Props> = ({ onNavigateToSandbox, onNavigateToDirectives }) => {
   return (
-    <div className="space-y-16 sm:space-y-20 pb-8">
-      {/* ── 1. 首屏：非对称分栏，左侧论点，右侧真实可交互控制台 ── */}
-      <section className="grid lg:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-12 items-center pt-2 sm:pt-6 lg:pt-10">
+    <div className="space-y-20 sm:space-y-24 pb-10">
+      {/* ── 首屏：非对称分栏，左侧手册论点，右侧真实可交互「仪器」 ── */}
+      <section className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center pt-4 sm:pt-8 lg:pt-10">
         <div className="space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            Alpine.js 3 · 中文交互参考
-          </p>
-
-          <h1 className="text-[32px] sm:text-[40px] lg:text-[46px] font-semibold tracking-[-0.04em] leading-[1.05] text-ink">
+          <h1 className="font-display text-[34px] sm:text-[44px] lg:text-[52px] font-semibold tracking-[-0.03em] leading-[1.04] text-ink text-balance">
             把交互写回 HTML，
             <br />
-            15 KB 就够了。
+            <span className="text-accent">15 KB</span> 就够了。
           </h1>
 
-          <p className="text-[14.5px] leading-relaxed text-ink-muted max-w-[46ch]">
-            用 x-data 在标签上声明状态，Proxy 精准更新真实 DOM，不需要构建步骤，也不需要虚拟 DOM。
+          <p className="text-[15px] leading-relaxed text-ink-muted max-w-[44ch]">
+            用 x-data 在标签上声明状态，Proxy 精准更新真实 DOM。
+            不需要构建步骤，也不需要虚拟 DOM。
           </p>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <Button variant="accent" size="lg" onClick={() => onNavigateToSandbox(heroDemo)}>
-              <Play className="w-4 h-4" /> 进入实验室
+              <Terminal className="w-4 h-4" /> 进入实验室
             </Button>
-            <Button variant="outline" size="lg" onClick={onNavigateToDirectives}>
-              查看指令全景 <ArrowRight className="w-4 h-4" />
-            </Button>
+            <button
+              onClick={onNavigateToDirectives}
+              className="group inline-flex items-center gap-1 text-[14px] font-medium text-ink-muted hover:text-accent transition cursor-pointer"
+            >
+              或直接浏览 15 条指令
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
           </div>
         </div>
 
         <Reveal delay={0.06}>
           <div className="relative">
             <AlpineMount html={heroDemo} />
-            <p className="mt-3 text-center text-[11.5px] text-ink-subtle">
-              试着改动输入框或连点 +1，观察毫秒级同步。
+            <p className="mt-3 margin-note text-[12.5px] leading-relaxed text-ink-subtle">
+              改动输入框、或连点 +1，观察绑定在毫秒级同步到真实节点。
             </p>
           </div>
         </Reveal>
       </section>
 
-      {/* ── 2. 指标条：无卡片，发丝线分隔 ── */}
-      <section className="border-y border-hairline">
-        <dl className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-hairline">
-          {METRICS.map((m, i) => (
-            <div
-              key={m.label}
-              className={`px-5 py-6 ${i > 1 ? 'border-t border-hairline lg:border-t-0' : ''}`}
-            >
-              <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">
-                {m.label}
-              </dt>
-              <dd className="mt-1.5 text-[24px] font-semibold tracking-[-0.03em] text-ink font-mono tabular-nums">
-                {m.value}
+      {/* ── 测绘标尺读数带：无卡片，底部一根海拔基线 ── */}
+      <section>
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 border-t-2 border-ink/80 pt-6">
+          {READINGS.map((r) => (
+            <div key={r.label} className="relative">
+              <span className="absolute -top-6.5 left-0 h-2 w-px bg-ink/40" aria-hidden />
+              <dt className="text-[12px] font-mono text-ink-faint">{r.label}</dt>
+              <dd className="mt-1 font-display text-[30px] font-semibold tracking-[-0.02em] text-ink tabular-nums leading-none">
+                {r.value}
+                <span className="ml-1.5 text-[13px] font-mono font-normal text-accent">{r.unit}</span>
               </dd>
             </div>
           ))}
         </dl>
       </section>
 
-      {/* ── 3. 接入：代码在左，取舍在右，右侧下沉形成错落 ── */}
-      <section className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10 items-start">
-        <Reveal>
-          <div className="space-y-3">
-            <h2 className="text-[24px] sm:text-[27px] font-semibold tracking-[-0.03em] leading-tight text-ink">
-              一行 script，五秒上手
-            </h2>
-            <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[56ch]">
-              通过 CDN 引入后，任意标签都能使用{' '}
-              <code className="px-1.5 py-0.5 rounded-[5px] bg-raised border border-hairline text-accent font-mono text-[12px]">
-                x-data
-              </code>{' '}
-              与{' '}
-              <code className="px-1.5 py-0.5 rounded-[5px] bg-raised border border-hairline text-accent font-mono text-[12px]">
-                x-text
-              </code>
-              。
-            </p>
-            <CodeBlock
-              title="index.html"
-              code={`<!DOCTYPE html>
+      {/* ── 接入：代码在左，边栏批注在右（marginalia） ── */}
+      <section className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-start">
+        <Reveal className="space-y-3">
+          <h2 className="font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-tight text-ink">
+            一行 script，五秒上手
+          </h2>
+          <p className="text-[14px] leading-relaxed text-ink-muted max-w-[52ch]">
+            通过 CDN 引入后，任意标签都能使用{' '}
+            <code className="px-1.5 py-0.5 rounded-[5px] bg-sunken border border-hairline text-accent font-mono text-[12.5px]">
+              x-data
+            </code>{' '}
+            与{' '}
+            <code className="px-1.5 py-0.5 rounded-[5px] bg-sunken border border-hairline text-accent font-mono text-[12.5px]">
+              x-text
+            </code>
+            ，无需编译。
+          </p>
+          <CodeBlock
+            title="index.html"
+            code={`<!DOCTYPE html>
 <html>
 <head>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
-  <div x-data="{ message: 'I ❤️ Alpine.js' }">
+  <div x-data="{ message: 'I \u2764\uFE0F Alpine.js' }">
     <h1 x-text="message"></h1>
     <input x-model="message">
   </div>
 </body>
 </html>`}
-            />
-          </div>
+          />
         </Reveal>
 
-        <Reveal delay={0.06} className="lg:pt-12">
-          <h3 className="text-[13px] font-semibold tracking-tight text-ink">三种路线的取舍</h3>
-          <dl className="mt-4">
-            {WHY_ROWS.map((r) => (
-              <div
-                key={r.name}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 border-t border-hairline first:border-t-0 first:pt-0"
-              >
-                <dt className={`text-[13px] ${r.emphasis ? 'text-accent font-medium' : 'text-ink-muted'}`}>
-                  {r.name}
-                </dt>
-                <dd
-                  className={`text-[12px] font-mono ${r.emphasis ? 'text-accent' : 'text-ink-subtle'}`}
-                >
-                  {r.note}
-                </dd>
+        <Reveal delay={0.06} className="lg:pt-14">
+          <div className="space-y-5 border-l border-hairline pl-6">
+            {INSTALL_NOTES.map((n) => (
+              <div key={n.t}>
+                <div className="font-mono text-[12px] font-semibold text-accent">{n.t}</div>
+                <p className="text-[13px] leading-relaxed text-ink-muted mt-1">{n.d}</p>
               </div>
             ))}
-          </dl>
-          <p className="mt-5 text-[12.5px] leading-relaxed text-ink-subtle">
-            没有虚拟 DOM Diff，也没有编译产物。Alpine 用 Proxy 监听变更，然后直接定位到物理节点。
-          </p>
+            <p className="text-[12.5px] leading-relaxed text-ink-subtle pt-2 border-t border-hairline">
+              没有虚拟 DOM Diff，也没有编译产物。Alpine 用 Proxy 监听变更，然后直接定位到物理节点。
+            </p>
+          </div>
         </Reveal>
       </section>
 
-      {/* ── 4. 计数器：通栏舞台 + 横向三栏讲解 ── */}
+      {/* ── 计数器：通栏舞台 + 横向三栏讲解（发丝线分隔，非卡片） ── */}
       <section className="space-y-6">
         <Reveal>
-          <h2 className="text-[24px] sm:text-[27px] font-semibold tracking-[-0.03em] leading-tight text-ink">
+          <h2 className="font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-tight text-ink">
             响应式计数器
           </h2>
-          <p className="text-[13.5px] text-ink-subtle mt-2 max-w-[56ch]">
+          <p className="text-[14px] text-ink-subtle mt-2 max-w-[52ch]">
             一条指令声明状态，一个符号完成绑定，一个属性输出文本。
           </p>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <div className="rounded-section border border-hairline bg-raised overflow-hidden">
+          <div className="rounded-section border border-hairline bg-panel overflow-hidden shadow-lift">
             <div className="p-4 sm:p-6 bg-sunken border-b border-hairline">
               <AlpineMount html={counterCode} />
             </div>
@@ -241,66 +228,56 @@ export const StartHereView: React.FC<Props> = ({ onNavigateToSandbox, onNavigate
                 </div>
               ))}
             </div>
-            <div className="p-4 sm:p-5 border-t border-hairline">
-              <CodeBlock
-                title="counter.html"
-                code={`<div x-data="{ count: 0 }">
-  <button x-on:click="count++">增加</button>
-  <button @click="count--">减少</button>
-  <span x-text="count"></span>
-</div>`}
-              />
-            </div>
           </div>
         </Reveal>
       </section>
 
-      {/* ── 5. 下拉：通栏色块，舞台居中，下方两则注解 ── */}
-      <section className="rounded-section border border-hairline bg-raised p-5 sm:p-8 space-y-6">
+      {/* ── 下拉：舞台居中 + 两则边注 ── */}
+      <section className="rounded-section border border-hairline bg-panel p-6 sm:p-9 space-y-6">
         <Reveal>
-          <h2 className="text-[24px] sm:text-[27px] font-semibold tracking-[-0.03em] leading-tight text-ink">
+          <h2 className="font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-tight text-ink">
             智能下拉与外部点击
           </h2>
-          <p className="text-[13.5px] text-ink-subtle mt-2 max-w-[56ch]">
+          <p className="text-[14px] text-ink-subtle mt-2 max-w-[52ch]">
             x-show 控制显隐，@click.outside 收拾残局，x-transition 负责动效。
           </p>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <div className="rounded-panel border border-hairline bg-sunken p-6 sm:p-10 flex justify-center min-h-42.5 items-center">
+          <div className="rounded-panel border border-hairline bg-sunken p-8 sm:p-12 flex justify-center min-h-44 items-center contour-stripes">
             <AlpineMount html={dropdownCode} className="w-full sm:w-auto" />
           </div>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 gap-3">
-          <div className="rounded-panel border border-hairline bg-panel p-4">
+        <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+          <div className="margin-note">
             <div className="text-[13px] font-medium text-ink">x-transition 零依赖动效</div>
-            <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-1.5">
+            <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-1">
               加上 x-transition，淡入与缩放自动就位，不需要任何 CSS 动画库。
             </p>
           </div>
-          <div className="rounded-panel border border-hairline bg-panel p-4">
+          <div className="margin-note">
             <div className="text-[13px] font-medium text-ink">.outside 修饰符</div>
-            <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-1.5">
+            <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-1">
               一行解决点击外部关闭，不必手动判断节点包含关系。
             </p>
           </div>
         </div>
       </section>
 
-      {/* ── 6. 搜索过滤：整幅实时演示 + 源码 ── */}
+      {/* ── 搜索过滤：整幅实时演示 + 源码 ── */}
       <section className="space-y-6">
         <Reveal>
-          <h2 className="text-[24px] sm:text-[27px] font-semibold tracking-[-0.03em] leading-tight text-ink">
+          <h2 className="font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-tight text-ink">
             搜索过滤与计算属性
           </h2>
-          <p className="text-[13.5px] text-ink-subtle mt-2 max-w-[56ch]">
+          <p className="text-[14px] text-ink-subtle mt-2 max-w-[52ch]">
             x-model 收集输入，原生 getter 派生结果，x-for 渲染列表。
           </p>
         </Reveal>
 
         <Reveal delay={0.06} className="space-y-4">
-          <div className="rounded-section border border-hairline bg-raised p-4 sm:p-6">
+          <div className="rounded-section border border-hairline bg-panel p-4 sm:p-6 shadow-lift">
             <AlpineMount html={searchCode} />
           </div>
           <CodeBlock
@@ -312,24 +289,28 @@ export const StartHereView: React.FC<Props> = ({ onNavigateToSandbox, onNavigate
   </template>
 </div>`}
           />
-          <p className="text-[12.5px] leading-relaxed text-ink-subtle max-w-[70ch]">
+          <p className="text-[12.5px] leading-relaxed text-ink-subtle max-w-[68ch] margin-note">
             x-for 必须写在 template 上：Alpine 直接复用浏览器原生的 template 克隆，
             因此不需要构造虚拟节点。
           </p>
         </Reveal>
       </section>
 
-      {/* ── 7. 收尾：单一动作，不与首屏 CTA 重复意图 ── */}
+      {/* ── 收尾：一处动作，不与首屏 CTA 重复意图 ── */}
       <Reveal>
-        <div className="rounded-section border border-hairline bg-raised p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div className="rounded-section border border-hairline bg-panel p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
-            <h3 className="text-[17px] font-semibold tracking-tight text-ink">
+            <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
               15 条指令与 8 个插件，都已装载
             </h3>
-            <p className="text-[13px] text-ink-subtle mt-1.5">每个示例都能一键推送到实验室继续改。</p>
+            <p className="text-[13px] text-ink-subtle mt-1.5">
+              按{' '}
+              <kbd className="px-1.5 py-0.5 rounded border border-hairline bg-sunken text-[11px] font-mono">⌘K</kbd>{' '}
+              直达任意一条，或从全景逐条翻阅。
+            </p>
           </div>
-          <Button variant="accent" onClick={onNavigateToDirectives} className="shrink-0">
-            查看指令全景 <ArrowRight className="w-4 h-4" />
+          <Button variant="outline" onClick={onNavigateToDirectives} className="shrink-0">
+            翻开指令全景 <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
       </Reveal>

@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
-/* 字体自托管：只声明 latin + latin-ext 两个子集。
-   中文字形由系统字体（PingFang / 微软雅黑）承接，不下载多余子集。 */
+/* ==================================================================
+   Alpine.js 野外手册 · 设计令牌  (Field Manual)
+   ------------------------------------------------------------------
+   Design read: 面向中文前端工程师的 Alpine.js 交互式参考手册，
+   做成一本「登山野外手册 / 测绘刊」。冰川白纸为默认态，
+   同族「夜行」暗色为可切换态，单一强调色锁松针绿。全站不出现第二种色相。
+
+   旋钮: DESIGN_VARIANCE 6 · MOTION_INTENSITY 4 · VISUAL_DENSITY 4
+   圆角锁: control 8 / panel 12 / section 16，pill 仅用于 chip 与 tab。
+   主题锁: html[data-theme] 驱动，亮暗各一套语义令牌，utility 类名不变。
+   纹理: 等高线 (topo-field) 只挂在 pointer-events-none 的绝对定位层。
+   ================================================================== */
+
+/* ---- 自托管字体：只声明 latin + latin-ext，中文字形交给系统字体 ---- */
 @font-face {
   font-family: "Geist Variable";
   font-style: normal;
@@ -45,46 +57,87 @@
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
     U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+/* 手册刊头与章标题专用的个性无衬线 Display */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 /* ==================================================================
-   Alpine.js 中文探索站 - 设计令牌
-   ------------------------------------------------------------------
-   Design read: 开发者技术刊物 / 编辑式参考站，面向中文前端工程师。
-   旋钮: DESIGN_VARIANCE 5 · MOTION_INTENSITY 4 · VISUAL_DENSITY 5
-
-   颜色锁: 单一冷灰中性族 + 唯一强调色 teal。全站不出现第二种色相。
-   圆角锁: control 8 / panel 12 / section 18 / pill 仅用于 tab 与 chip。
-   层级锁: content 10 · header 40 · drawer 50 · grain 60
+   语义令牌。亮态（冰川白纸）为 @theme 默认，暗态（夜行）在下方覆盖。
+   accent 与 accent-ink 随主题一起翻转，使既有 bg-accent / text-accent-ink
+   实心组合在两模下都自动保持对比，无需逐处改写。
    ================================================================== */
-
 @theme {
-  /* 中性面 - 冷灰单一家族，非纯黑 */
-  --color-canvas: #070910;
-  --color-raised: #0a0d15;
-  --color-panel: #0d111a;
-  --color-sunken: #080a11;
+  /* 中性面 - 冷调冰雪灰，非暖米色，非纯黑白 */
+  --color-canvas: #edf0ee;
+  --color-panel: #f6f8f7;
+  --color-raised: #fafcfb;
+  --color-sunken: #e3e8e5;
 
-  --color-hairline: #1b2230;
-  --color-hairline-strong: #2a3446;
+  --color-hairline: #d4dbd6;
+  --color-hairline-strong: #b4bfb8;
 
-  /* 文字层级 - 全部对 canvas 达到 WCAG AA 以上 */
-  --color-ink: #e9edf5;
-  --color-ink-muted: #9aa6bb;
-  --color-ink-subtle: #7a869c;
-  --color-ink-faint: #4d586e;
+  /* 文字层级 - 全部对 canvas 达 WCAG AA 以上 */
+  --color-ink: #101713;
+  --color-ink-muted: #45514a;
+  --color-ink-subtle: #66726b;
+  --color-ink-faint: #8a958e;
 
-  /* 唯一强调色 + 其上的墨色（对比度 9.2:1） */
-  --color-accent: #2dd4bf;
-  --color-accent-ink: #04211f;
+  /* 强调色（文字/描边/淡底基色）与其上文字 */
+  --color-accent: #0f6d4e;
+  --color-accent-ink: #f4f8f6;
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif,
+    system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
 
   --radius-control: 8px;
   --radius-panel: 12px;
-  --radius-section: 18px;
+  --radius-section: 16px;
+
+  --shadow-lift: 0 1px 2px rgba(16, 23, 19, 0.05), 0 10px 30px rgba(16, 23, 19, 0.07);
+}
+
+html[data-theme="dark"] {
+  --color-canvas: #0b0f0d;
+  --color-panel: #131a16;
+  --color-raised: #17201b;
+  --color-sunken: #080c0a;
+
+  --color-hairline: #232e28;
+  --color-hairline-strong: #33443b;
+
+  --color-ink: #e7efe9;
+  --color-ink-muted: #9fb0a6;
+  --color-ink-subtle: #7c8c83;
+  --color-ink-faint: #566358;
+
+  --color-accent: #4ec195;
+  --color-accent-ink: #04231a;
+
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 34px rgba(0, 0, 0, 0.5);
 }
 
 @layer base {
@@ -95,6 +148,7 @@
   html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+    background-color: var(--color-canvas);
   }
 
   body {
@@ -104,22 +158,25 @@
     font-feature-settings: "ss01" 1, "cv01" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.01em;
-    line-height: 1.6;
+    letter-spacing: -0.011em;
+    line-height: 1.62;
   }
 
-  code,
-  pre,
-  kbd,
-  samp {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, kbd, samp {
     font-family: var(--font-mono);
     font-feature-settings: "liga" 0;
     font-variant-ligatures: none;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 28%, transparent);
-    color: #ffffff;
+    background: color-mix(in oklab, var(--color-accent) 26%, var(--color-canvas));
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -134,21 +191,24 @@
   }
 }
 
-/* ---- 滚动条：细、中性、不抢视线 ---- */
+/* ---- 滚动条：细、中性 ---- */
 @layer base {
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 10px;
+    height: 10px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e2635;
+    background: color-mix(in oklab, var(--color-hairline-strong) 80%, transparent);
     border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3446;
+    background: var(--color-hairline-strong);
+    background-clip: padding-box;
   }
 }
 
@@ -168,26 +228,84 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Bento 视觉多样性：点阵 / 斜纹 / 强调光晕 ---- */
+/* 手册 Display 面 */
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* ==================================================================
+   测绘纹理与手册构件
+   ================================================================== */
 @layer components {
-  .bento-dots {
-    background-image: radial-gradient(rgba(233, 237, 245, 0.07) 1px, transparent 1px);
-    background-size: 12px 12px;
+  /* 等高线：嵌套同心环，读作 topo map。仅用于 pointer-events-none 绝对层。 */
+  .topo-field {
+    background-image:
+      repeating-radial-gradient(circle at 16% 22%,
+        transparent 0 13px,
+        color-mix(in oklab, var(--color-accent) 30%, transparent) 13px 14px),
+      repeating-radial-gradient(circle at 88% 74%,
+        transparent 0 17px,
+        color-mix(in oklab, var(--color-ink) 16%, transparent) 17px 18px);
+    -webkit-mask-image: radial-gradient(120% 90% at 20% 20%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(120% 90% at 20% 20%, #000 0%, transparent 78%);
   }
-  .bento-stripes {
+
+  /* 纸面经纬网格：极淡，仅铺在信息卡背景 */
+  .grid-faint {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-ink) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 4%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* 海拔剖面底纹（斜纹），用于 bento 差异格 */
+  .contour-stripes {
     background-image: repeating-linear-gradient(
       135deg,
-      rgba(233, 237, 245, 0.05) 0 1px,
-      transparent 1px 10px
+      color-mix(in oklab, var(--color-accent) 12%, transparent) 0 1px,
+      transparent 1px 9px
     );
   }
-  .bento-glow {
-    background-image: radial-gradient(
-      460px 240px at 10% 0%,
-      rgba(45, 212, 191, 0.15),
-      transparent 70%
+
+  /* 边栏批注（marginalia）：左侧一根松针竖线 + 缩进 */
+  .margin-note {
+    position: relative;
+    padding-left: 1rem;
+  }
+  .margin-note::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    bottom: 0.15rem;
+    width: 2px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--color-accent) 60%, transparent);
+  }
+
+  /* 测绘标尺刻度线（route/tick 列表用） */
+  .tick-line {
+    background: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-hairline-strong) 90%, transparent) 0 4px,
+      transparent 4px 12px
     );
   }
+}
+
+/* ---- 颗粒噪点：只挂在 fixed + pointer-events-none 层 ---- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .grain {
+  mix-blend-mode: soft-light;
+  opacity: 0.03;
 }
 
 /* ---- 降低动效偏好：一切自动动画停摆 ---- */

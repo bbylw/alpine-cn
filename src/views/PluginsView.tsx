@@ -377,11 +377,11 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ onOpenInSandbox, initi
 
   return (
     <div className="space-y-8 pb-8">
-      <div className="space-y-3">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-tight text-ink">
+      <div className="space-y-3 pt-2">
+        <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
           8 个官方插件
         </h1>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted max-w-[58ch]">
+        <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
           全部来自 Alpine 官方 monorepo，已在本页运行时激活，开箱即用。
         </p>
       </div>
@@ -416,11 +416,11 @@ const TILE_SPAN: Record<string, string> = {
   'plugin-sort': 'lg:col-span-7',
 }
 
-/* 三格给出真实底纹变化，避免满屏同色卡片 */
+/* 三格给出真实测绘底纹变化（斜线剖面与经纬网格） */
 const TILE_TEXTURE: Record<string, string> = {
-  'plugin-mask': 'bento-glow',
-  'plugin-morph': 'bento-dots',
-  'plugin-sort': 'bento-stripes',
+  'plugin-mask': 'contour-stripes',
+  'plugin-morph': 'grid-faint',
+  'plugin-sort': 'contour-stripes',
 }
 
 interface TileProps {
@@ -443,31 +443,36 @@ const PluginTile: React.FC<TileProps> = ({ item, span, texture, feature, delay, 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={cn('rounded-section border border-hairline bg-panel overflow-hidden flex flex-col', span)}
+      className={cn('rounded-section border border-hairline bg-panel overflow-hidden flex flex-col shadow-lift', span)}
     >
       <div className={cn('p-4 sm:p-5 flex flex-col gap-3 flex-1', texture, feature && 'sm:bg-transparent!')}>
         <div className="flex flex-wrap items-center gap-2">
           <code className="px-2 py-0.5 rounded-full border border-accent/25 bg-accent/10 text-accent font-mono text-[11px] font-semibold">
             {item.syntax}
           </code>
-          <h2 className="text-[14.5px] font-semibold tracking-tight text-ink">{item.title}</h2>
+          <h2 className="font-display text-[15px] font-semibold tracking-tight text-ink">{item.title}</h2>
         </div>
         <p className="text-[12.5px] leading-relaxed text-ink-subtle max-w-[66ch]">{item.description}</p>
 
         <div
           className={cn(
-            'rounded-panel border border-hairline bg-sunken p-3 sm:p-4',
+            'rounded-panel border border-hairline bg-sunken p-3 sm:p-4 relative',
             feature && 'sm:p-5'
           )}
         >
+          <span className="absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-faint select-none">
+            live
+          </span>
           <AlpineMount html={item.code.trim()} className="w-full" />
         </div>
 
         {feature && item.explanation?.[0] && (
-          <p className="text-[12.5px] leading-relaxed text-ink-subtle">
-            <span className="font-semibold text-ink">{item.explanation[0].title}：</span>
-            {item.explanation[0].content}
-          </p>
+          <div className="margin-note mt-1">
+            <span className="font-semibold text-ink text-[13px]">{item.explanation[0].title}</span>
+            <p className="text-[12.5px] leading-relaxed text-ink-subtle mt-0.5">
+              {item.explanation[0].content}
+            </p>
+          </div>
         )}
       </div>
 
