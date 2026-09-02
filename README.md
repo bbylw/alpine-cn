@@ -1,16 +1,6 @@
-# Alpine.js 中文交互探索站 (Alpine.js Chinese Hub)
+# Alpine.js
 
-> 🚀 **在线站点**：[https://alpine.ndjp.net](https://alpine.ndjp.net)  
-> 📦 **GitHub 仓库**：[https://github.com/bbylw/alpine-cn](https://github.com/bbylw/alpine-cn)  
-> 🛠️ **技术栈**：React 19 + Alpine.js 3.17.1 + TypeScript 7 + Tailwind CSS v4 + Vite 8.2 + Bun 1.4
-
-把交互写回 HTML，15 KB 就够了。涵盖 15 条核心指令、6 组魔法属性、8 大官方生态插件、微前端即时沙盒实验室与架构选型对比。
-
----
-
-# Alpine.js 官方贡献与仓库指南
-
-大部分问题请查阅 Alpine 官方文档：[Alpine 文档](https://alpinejs.dev)
+大部分问题请查阅 Alpine 文档：[Alpine 文档](https://alpinejs.dev)
 
 欢迎通过向本仓库提交 PR 来更新文档。文档位于 [`/packages/docs`](https://github.com/alpinejs/alpine/tree/main/packages/docs) 目录中。
 
