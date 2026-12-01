@@ -81,9 +81,9 @@ const searchCode = `<div x-data="{ search: '', items: ['React 19','Alpine.js 3.1
 
 const READINGS = [
   { value: '15 KB', unit: 'gzip', label: '极限内核' },
-  { value: '8', unit: '插件', label: '官方生态' },
+  { value: '9', unit: '插件', label: '官方生态' },
   { value: '0', unit: '步骤', label: '构建配置' },
-  { value: '3.17', unit: 'stable', label: '当前版本' },
+  { value: '3.17.6', unit: 'stable', label: '当前版本' },
 ]
 
 const INSTALL_NOTES = [
@@ -301,7 +301,7 @@ export const StartHereView: React.FC<Props> = ({ onNavigateToSandbox, onNavigate
         <div className="rounded-section border border-hairline bg-panel p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
-              15 条指令与 8 个插件，都已装载
+              15 条指令与 9 个插件，都已装载
             </h3>
             <p className="text-[13px] text-ink-subtle mt-1.5">
               按{' '}

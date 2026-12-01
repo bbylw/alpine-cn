@@ -14,6 +14,7 @@ const MONOREPO_PACKAGES = [
   { name: 'mask', desc: '输入时自动格式化手机号、卡号、日期与货币 (x-mask)。' },
   { name: 'morph', desc: '智能增量变形 HTML 并保留表单焦点（类似 morphdom）。' },
   { name: 'persist', desc: '把组件状态持久化到 localStorage，跨刷新保留。' },
+  { name: 'resize', desc: '基于 ResizeObserver 监听元素、文档或视觉视口的尺寸变化 (x-resize)。' },
 ]
 
 const EVENT_MODIFIERS = [

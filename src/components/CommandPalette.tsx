@@ -31,7 +31,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       { id: 'nav-start', title: '开始：极速上手', subtitle: '首屏交互式 Thesis 与声明式快速体验', category: '导航', icon: <Sparkles className="w-3.5 h-3.5 text-accent" />, tab: 'start-here' },
       { id: 'nav-directives', title: '指令全景展台', subtitle: '15 条核心指令隔离运行环境与原理解析', category: '导航', icon: <Layers className="w-3.5 h-3.5 text-accent" />, tab: 'directives' },
       { id: 'nav-magics', title: '魔法属性与全局 API', subtitle: '$store, $dispatch, $watch 等内置超能力', category: '导航', icon: <Wand2 className="w-3.5 h-3.5 text-accent" />, tab: 'magics' },
-      { id: 'nav-plugins', title: '官方插件矩阵', subtitle: 'Collapse, Mask, Persist, Focus 等 8 大官方插件', category: '导航', icon: <Puzzle className="w-3.5 h-3.5 text-accent" />, tab: 'plugins' },
+      { id: 'nav-plugins', title: '官方插件矩阵', subtitle: 'Collapse, Mask, Persist, Resize 等 9 大官方插件', category: '导航', icon: <Puzzle className="w-3.5 h-3.5 text-accent" />, tab: 'plugins' },
       { id: 'nav-sandbox', title: '即时互动实验室', subtitle: '双向实时编辑与微前端隔离渲染容器', category: '导航', icon: <FlaskConical className="w-3.5 h-3.5 text-accent" />, tab: 'sandbox' },
       { id: 'nav-comparison', title: '架构对比与选型指南', subtitle: 'Alpine.js vs React 19 vs Vue 3 核心指标', category: '导航', icon: <Scale className="w-3.5 h-3.5 text-accent" />, tab: 'comparison' },
       { id: 'nav-cheatsheet', title: '中文速查备忘单', subtitle: '修饰符全集、避坑要点与 Monorepo 包矩阵', category: '导航', icon: <BookMarked className="w-3.5 h-3.5 text-accent" />, tab: 'cheatsheet' },
@@ -70,6 +70,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       { id: 'p-intersect', title: '@alpinejs/intersect', subtitle: '基于 IntersectionObserver 的视口触底加载', category: '官方插件', icon: <Puzzle className="w-3.5 h-3.5" />, tab: 'plugins', itemId: 'plugin-intersect' },
       { id: 'p-anchor', title: '@alpinejs/anchor', subtitle: '基于 Floating UI 的物理浮动吸附定位', category: '官方插件', icon: <Puzzle className="w-3.5 h-3.5" />, tab: 'plugins', itemId: 'plugin-anchor' },
       { id: 'p-sort', title: '@alpinejs/sort', subtitle: '基于 SortableJS 的流畅列表拖拽重排', category: '官方插件', icon: <Puzzle className="w-3.5 h-3.5" />, tab: 'plugins', itemId: 'plugin-sort' },
+      { id: 'p-resize', title: '@alpinejs/resize', subtitle: '基于 ResizeObserver 的尺寸与视觉视口监听', category: '官方插件', icon: <Puzzle className="w-3.5 h-3.5" />, tab: 'plugins', itemId: 'plugin-resize' },
     ],
     []
   )
@@ -216,7 +217,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
             <span>Enter 打开</span>
             <span>ESC 关闭</span>
           </div>
-          <span>Alpine.js v3.17.1</span>
+          <span>Alpine.js v3.17.6</span>
         </div>
       </div>
     </div>

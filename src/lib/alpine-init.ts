@@ -5,6 +5,7 @@ import intersect from '@alpinejs/intersect'
 import mask from '@alpinejs/mask'
 import morph from '@alpinejs/morph'
 import persist from '@alpinejs/persist'
+import resize from '@alpinejs/resize'
 import anchor from '@alpinejs/anchor'
 import sort from '@alpinejs/sort'
 
@@ -15,19 +16,20 @@ export function initAlpine() {
     return Alpine
   }
 
-  // Register all 8 official Alpine.js monorepo plugins
+  // Register all 9 official Alpine.js monorepo plugins
   Alpine.plugin(collapse)
   Alpine.plugin(focus)
   Alpine.plugin(intersect)
   Alpine.plugin(mask)
   Alpine.plugin(morph)
   Alpine.plugin(persist)
+  Alpine.plugin(resize)
   Alpine.plugin(anchor)
   Alpine.plugin(sort)
 
   // Configure global stores for inter-component reactive communication
   Alpine.store('app', {
-    version: '3.17.1',
+    version: '3.17.6',
     theme: 'dark',
     activeDemo: 'counter',
     counter: 42,

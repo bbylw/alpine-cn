@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                 </span>
               </div>
               <p className="text-[13px] leading-relaxed text-ink-muted mt-4">
-                把交互写进 HTML。15 条指令、6 组魔法属性、8 个官方插件，全部在页内实时运行。
+                把交互写进 HTML。15 条指令、6 组魔法属性、9 个官方插件，全部在页内实时运行。
                 这是一本可以动手翻的野外手册，不是静态文档。
               </p>
             </div>
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
               © {new Date().getFullYear()} Alpine.js 中文社区 · 非官方参考与实验室
             </p>
             <p className="text-[11px] font-mono text-ink-faint tabular-nums">
-              ELEV. 3.17.1 · MADE FOR CHINESE FRONTENDERS
+              ELEV. 3.17.6 · MADE FOR CHINESE FRONTENDERS
             </p>
           </div>
         </div>

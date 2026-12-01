@@ -372,6 +372,33 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ onOpenInSandbox, initi
           content: '只需在父容器添加 x-sort，在子项添加 x-sort:item，即可无缝支持鼠标与触屏的顺畅拖拽交互。'
         }
       ]
+    },
+    {
+      id: 'plugin-resize',
+      title: '尺寸变化与视觉视口监听',
+      syntax: '@alpinejs/resize (x-resize)',
+      badgeText: '尺寸观测',
+      badgeVariant: 'neutral' as const,
+      description: '对 ResizeObserver 的轻量封装：元素尺寸变化时执行表达式，并注入 $width 与 $height 两个魔法属性。',
+      code: `
+<div x-data="{ width: 0, height: 0 }" x-resize="width = $width; height = $height" class="p-4 rounded-panel bg-sunken border border-hairline space-y-3">
+  <p class="text-xs text-ink-muted leading-relaxed">拖拽浏览器窗口或改变下面这块区域的宽度，数值会实时刷新（x-resize）：</p>
+
+  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+    <span class="px-2.5 py-1 rounded-full border border-hairline bg-panel text-ink tabular-nums" x-text="'$width  ' + width + ' px'"></span>
+    <span class="px-2.5 py-1 rounded-full border border-hairline bg-panel text-ink tabular-nums" x-text="'$height ' + height + ' px'"></span>
+  </div>
+
+  <p class="text-[11px] text-ink-subtle leading-relaxed font-mono">
+    修饰符：<code class="text-accent">x-resize.document</code> 观测整个文档；<code class="text-accent">x-resize.viewport</code> 跟踪 window.visualViewport。
+  </p>
+</div>`,
+      explanation: [
+        {
+          title: '3.17.4 新增 .viewport 修饰符',
+          content: '视觉视口（visual viewport）是屏幕上当前可见的那部分页面。移动端在浏览器工具栏收展或软键盘弹出时，它会独立于文档发生变化；.viewport 让 x-resize 直接跟踪这些变化，浏览器不支持 window.visualViewport 时会自动回退为观测文档。'
+        }
+      ]
     }
   ]
 
@@ -379,14 +406,14 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ onOpenInSandbox, initi
     <div className="space-y-8 pb-8">
       <div className="space-y-3 pt-2">
         <h1 className="font-display text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-tight text-ink text-balance">
-          8 个官方插件
+          9 个官方插件
         </h1>
         <p className="text-[14px] leading-relaxed text-ink-muted max-w-[58ch]">
           全部来自 Alpine 官方 monorepo，已在本页运行时激活，开箱即用。
         </p>
       </div>
 
-      {/* 非对称网格：8 个插件 = 8 格，每行跨列之和恰为 12，不留空格 */}
+      {/* 非对称网格：9 个插件 = 9 格，每行跨列之和恰为 12，不留空格 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {pluginsData.map((item, i) => (
           <PluginTile
@@ -404,7 +431,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ onOpenInSandbox, initi
   )
 }
 
-/* 8 个插件 -> 8 格。跨列之和每行均为 12，中间不留空格。 */
+/* 9 个插件 -> 9 格。跨列之和每行均为 12，中间不留空格。 */
 const TILE_SPAN: Record<string, string> = {
   'plugin-mask': 'lg:col-span-12',
   'plugin-collapse': 'lg:col-span-5',
@@ -414,6 +441,7 @@ const TILE_SPAN: Record<string, string> = {
   'plugin-intersect': 'lg:col-span-4',
   'plugin-anchor': 'lg:col-span-5',
   'plugin-sort': 'lg:col-span-7',
+  'plugin-resize': 'lg:col-span-12',
 }
 
 /* 三格给出真实测绘底纹变化（斜线剖面与经纬网格） */
